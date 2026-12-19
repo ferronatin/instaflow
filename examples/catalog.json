@@ -1,0 +1,13 @@
+{
+ "version":1,"id":"catalog-v1","enabled":true,"keywords":["quero"],"once_per_user":true,"cooldown":60,
+ "actions":[
+ {"type":"private_reply","message":"Olá! Qual produto você quer conhecer?"},
+ {"type":"reply_comment","message":"Enviei uma pergunta no Direct!"},
+ {"type":"add_tag","tag":"interessado"},
+ {"type":"wait_for_reply","field":"produto","seconds":86400},
+ {"type":"send_message","message":"Anotei seu interesse em {{custom.produto}}. Como posso te chamar?"},
+ {"type":"wait_for_reply","field":"nome","seconds":3600},
+ {"type":"send_message","message":"Obrigado, {{custom.nome}}! Vou chamar nossa equipe."},
+ {"type":"handoff"}
+ ]
+}

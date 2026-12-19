@@ -1,0 +1,41 @@
+[package]
+name = "instaflow"
+version = "0.1.0"
+edition = "2024"
+description = "Instagram messaging, comment moderation and webhook rules"
+publish = false
+license = "MIT"
+authors = ["Felipe Ferronato Krokoiz"]
+[workspace]
+[features]
+default = ["automation"]
+automation = ["dep:axum"]
+full = ["sqlite","oauth"]
+oauth = ["dep:getrandom"]
+sqlite = ["automation","dep:rusqlite"]
+[[example]]
+name="manychat_example"
+required-features=["automation"]
+
+[dependencies]
+getrandom={version="0.4",optional=true}
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde_json = "1"
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+thiserror = "2"
+
+
+tokio = { version = "1", features = ["full"] }
+axum = {version="0.8", optional=true}
+serde = { version = "1", features = ["derive"] }
+rusqlite = { version = "0.44", features = ["bundled"], optional = true }
+
+[dev-dependencies]
+axum="0.8"
+criterion = "0.7"
+[[bench]]
+name="events"
+harness=false
+required-features=["automation"]
