@@ -34,7 +34,7 @@ rusqlite = { version = "0.44", features = ["bundled"], optional = true }
 
 [dev-dependencies]
 axum="0.8"
-criterion = "0.7"
+criterion = "0.8"
 [[bench]]
 name="events"
 harness=false
